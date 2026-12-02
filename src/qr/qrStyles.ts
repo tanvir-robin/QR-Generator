@@ -1,0 +1,731 @@
+import type { QRStyle } from "@/types/qr";
+
+// ─── Category A: Classic ──────────────────────────────────────────────────────
+
+const CLASSIC: QRStyle[] = [
+  {
+    id: "01-classic-square",
+    name: "Classic Square",
+    category: "Classic",
+    dotsOptions: { type: "square", color: "#000000" },
+    cornersSquareOptions: { type: "square", color: "#000000" },
+    cornersDotOptions: { type: "square", color: "#000000" },
+    backgroundOptions: { color: "#ffffff" },
+  },
+  {
+    id: "02-soft-square",
+    name: "Soft Square",
+    category: "Classic",
+    dotsOptions: { type: "rounded", color: "#1a1a2e" },
+    cornersSquareOptions: { type: "square", color: "#1a1a2e" },
+    cornersDotOptions: { type: "square", color: "#1a1a2e" },
+    backgroundOptions: { color: "#ffffff" },
+  },
+  {
+    id: "03-rounded",
+    name: "Rounded",
+    category: "Classic",
+    dotsOptions: { type: "rounded", color: "#000000" },
+    cornersSquareOptions: { type: "extra-rounded", color: "#000000" },
+    cornersDotOptions: { type: "square", color: "#000000" },
+    backgroundOptions: { color: "#ffffff" },
+  },
+  {
+    id: "04-extra-rounded",
+    name: "Extra Rounded",
+    category: "Classic",
+    dotsOptions: { type: "extra-rounded", color: "#111111" },
+    cornersSquareOptions: { type: "extra-rounded", color: "#111111" },
+    cornersDotOptions: { type: "dot", color: "#111111" },
+    backgroundOptions: { color: "#ffffff" },
+  },
+  {
+    id: "05-compact",
+    name: "Compact",
+    category: "Classic",
+    dotsOptions: { type: "square", color: "#0d0d0d" },
+    cornersSquareOptions: { type: "dot", color: "#0d0d0d" },
+    cornersDotOptions: { type: "dot", color: "#0d0d0d" },
+    backgroundOptions: { color: "#ffffff" },
+  },
+  {
+    id: "06-minimal",
+    name: "Minimal",
+    category: "Classic",
+    dotsOptions: { type: "classy", color: "#222222" },
+    cornersSquareOptions: { type: "square", color: "#222222" },
+    cornersDotOptions: { type: "square", color: "#222222" },
+    backgroundOptions: { color: "#fafafa" },
+  },
+  {
+    id: "07-high-contrast",
+    name: "High Contrast",
+    category: "Classic",
+    dotsOptions: { type: "square", color: "#000000" },
+    cornersSquareOptions: { type: "square", color: "#000000" },
+    cornersDotOptions: { type: "dot", color: "#000000" },
+    backgroundOptions: { color: "#ffffff" },
+  },
+];
+
+// ─── Category B: Dots ────────────────────────────────────────────────────────
+
+const DOTS: QRStyle[] = [
+  {
+    id: "08-dot",
+    name: "Dot",
+    category: "Dots",
+    dotsOptions: { type: "dots", color: "#000000" },
+    cornersSquareOptions: { type: "dot", color: "#000000" },
+    cornersDotOptions: { type: "dot", color: "#000000" },
+    backgroundOptions: { color: "#ffffff" },
+  },
+  {
+    id: "09-small-dot",
+    name: "Small Dot",
+    category: "Dots",
+    dotsOptions: { type: "dots", color: "#1a1a1a" },
+    cornersSquareOptions: { type: "square", color: "#1a1a1a" },
+    cornersDotOptions: { type: "dot", color: "#1a1a1a" },
+    backgroundOptions: { color: "#ffffff" },
+  },
+  {
+    id: "10-large-dot",
+    name: "Large Dot",
+    category: "Dots",
+    dotsOptions: { type: "dots", color: "#0a0a0a" },
+    cornersSquareOptions: { type: "extra-rounded", color: "#0a0a0a" },
+    cornersDotOptions: { type: "dot", color: "#0a0a0a" },
+    backgroundOptions: { color: "#ffffff" },
+  },
+  {
+    id: "11-rounded-dot",
+    name: "Rounded Dot",
+    category: "Dots",
+    dotsOptions: { type: "classy-rounded", color: "#000000" },
+    cornersSquareOptions: { type: "extra-rounded", color: "#000000" },
+    cornersDotOptions: { type: "dot", color: "#000000" },
+    backgroundOptions: { color: "#ffffff" },
+  },
+  {
+    id: "12-circle",
+    name: "Circle",
+    category: "Dots",
+    dotsOptions: { type: "dots", color: "#111111" },
+    cornersSquareOptions: { type: "dot", color: "#111111" },
+    cornersDotOptions: { type: "dot", color: "#111111" },
+    backgroundOptions: { color: "#f9f9f9" },
+  },
+  {
+    id: "13-soft-circle",
+    name: "Soft Circle",
+    category: "Dots",
+    dotsOptions: { type: "classy-rounded", color: "#1a1a1a" },
+    cornersSquareOptions: { type: "dot", color: "#1a1a1a" },
+    cornersDotOptions: { type: "dot", color: "#1a1a1a" },
+    backgroundOptions: { color: "#ffffff" },
+  },
+];
+
+// ─── Category C: Geometric ───────────────────────────────────────────────────
+
+const GEOMETRIC: QRStyle[] = [
+  {
+    id: "14-diamond",
+    name: "Diamond",
+    category: "Geometric",
+    dotsOptions: { type: "classy", color: "#0f172a" },
+    cornersSquareOptions: { type: "square", color: "#0f172a" },
+    cornersDotOptions: { type: "square", color: "#0f172a" },
+    backgroundOptions: { color: "#ffffff" },
+  },
+  {
+    id: "15-rhombus",
+    name: "Rhombus",
+    category: "Geometric",
+    dotsOptions: { type: "classy-rounded", color: "#1e293b" },
+    cornersSquareOptions: { type: "square", color: "#1e293b" },
+    cornersDotOptions: { type: "square", color: "#1e293b" },
+    backgroundOptions: { color: "#ffffff" },
+  },
+  {
+    id: "16-star",
+    name: "Star-Like",
+    category: "Geometric",
+    dotsOptions: { type: "classy", color: "#111111" },
+    cornersSquareOptions: { type: "extra-rounded", color: "#111111" },
+    cornersDotOptions: { type: "dot", color: "#111111" },
+    backgroundOptions: { color: "#ffffff" },
+  },
+  {
+    id: "17-hexagonal",
+    name: "Hexagonal",
+    category: "Geometric",
+    dotsOptions: { type: "rounded", color: "#0d1117" },
+    cornersSquareOptions: { type: "dot", color: "#0d1117" },
+    cornersDotOptions: { type: "dot", color: "#0d1117" },
+    backgroundOptions: { color: "#ffffff" },
+  },
+  {
+    id: "18-fluid",
+    name: "Fluid",
+    category: "Geometric",
+    dotsOptions: { type: "classy-rounded", color: "#0a0a0a" },
+    cornersSquareOptions: { type: "extra-rounded", color: "#0a0a0a" },
+    cornersDotOptions: { type: "dot", color: "#0a0a0a" },
+    backgroundOptions: { color: "#fafafa" },
+  },
+  {
+    id: "19-leaf",
+    name: "Leaf-Inspired",
+    category: "Geometric",
+    dotsOptions: { type: "rounded", color: "#14532d" },
+    cornersSquareOptions: { type: "extra-rounded", color: "#14532d" },
+    cornersDotOptions: { type: "dot", color: "#14532d" },
+    backgroundOptions: { color: "#f0fdf4" },
+  },
+  {
+    id: "20-pixel",
+    name: "Pixel",
+    category: "Geometric",
+    dotsOptions: { type: "square", color: "#09090b" },
+    cornersSquareOptions: { type: "square", color: "#09090b" },
+    cornersDotOptions: { type: "dot", color: "#09090b" },
+    backgroundOptions: { color: "#ffffff" },
+  },
+];
+
+// ─── Category D: Eye Styles ──────────────────────────────────────────────────
+
+const EYE_STYLES: QRStyle[] = [
+  {
+    id: "21-square-eyes",
+    name: "Square Eyes",
+    category: "Eye Styles",
+    dotsOptions: { type: "rounded", color: "#000000" },
+    cornersSquareOptions: { type: "square", color: "#000000" },
+    cornersDotOptions: { type: "square", color: "#000000" },
+    backgroundOptions: { color: "#ffffff" },
+  },
+  {
+    id: "22-rounded-eyes",
+    name: "Rounded Eyes",
+    category: "Eye Styles",
+    dotsOptions: { type: "dots", color: "#111111" },
+    cornersSquareOptions: { type: "extra-rounded", color: "#111111" },
+    cornersDotOptions: { type: "square", color: "#111111" },
+    backgroundOptions: { color: "#ffffff" },
+  },
+  {
+    id: "23-circle-eyes",
+    name: "Circle Eyes",
+    category: "Eye Styles",
+    dotsOptions: { type: "rounded", color: "#0d0d0d" },
+    cornersSquareOptions: { type: "dot", color: "#0d0d0d" },
+    cornersDotOptions: { type: "dot", color: "#0d0d0d" },
+    backgroundOptions: { color: "#ffffff" },
+  },
+  {
+    id: "24-extra-rounded-eyes",
+    name: "Extra Rounded Eyes",
+    category: "Eye Styles",
+    dotsOptions: { type: "extra-rounded", color: "#000000" },
+    cornersSquareOptions: { type: "extra-rounded", color: "#000000" },
+    cornersDotOptions: { type: "dot", color: "#000000" },
+    backgroundOptions: { color: "#ffffff" },
+  },
+  {
+    id: "25-dot-eyes",
+    name: "Dot Eyes",
+    category: "Eye Styles",
+    dotsOptions: { type: "classy", color: "#0f0f0f" },
+    cornersSquareOptions: { type: "dot", color: "#0f0f0f" },
+    cornersDotOptions: { type: "dot", color: "#0f0f0f" },
+    backgroundOptions: { color: "#ffffff" },
+  },
+];
+
+// ─── Category E: Color ───────────────────────────────────────────────────────
+
+const COLOR: QRStyle[] = [
+  {
+    id: "26-navy",
+    name: "Navy",
+    category: "Color",
+    dotsOptions: { type: "rounded", color: "#1e3a5f" },
+    cornersSquareOptions: { type: "extra-rounded", color: "#1e3a5f" },
+    cornersDotOptions: { type: "dot", color: "#1e3a5f" },
+    backgroundOptions: { color: "#ffffff" },
+  },
+  {
+    id: "27-dark-blue",
+    name: "Dark Blue",
+    category: "Color",
+    dotsOptions: { type: "rounded", color: "#1a237e" },
+    cornersSquareOptions: { type: "square", color: "#1a237e" },
+    cornersDotOptions: { type: "square", color: "#1a237e" },
+    backgroundOptions: { color: "#fafafa" },
+  },
+  {
+    id: "28-purple",
+    name: "Purple",
+    category: "Color",
+    dotsOptions: { type: "dots", color: "#4a148c" },
+    cornersSquareOptions: { type: "extra-rounded", color: "#4a148c" },
+    cornersDotOptions: { type: "dot", color: "#4a148c" },
+    backgroundOptions: { color: "#ffffff" },
+  },
+  {
+    id: "29-violet",
+    name: "Violet",
+    category: "Color",
+    dotsOptions: { type: "classy-rounded", color: "#5b21b6" },
+    cornersSquareOptions: { type: "extra-rounded", color: "#5b21b6" },
+    cornersDotOptions: { type: "dot", color: "#5b21b6" },
+    backgroundOptions: { color: "#ffffff" },
+  },
+  {
+    id: "30-green",
+    name: "Green",
+    category: "Color",
+    dotsOptions: { type: "rounded", color: "#14532d" },
+    cornersSquareOptions: { type: "square", color: "#14532d" },
+    cornersDotOptions: { type: "square", color: "#14532d" },
+    backgroundOptions: { color: "#ffffff" },
+  },
+  {
+    id: "31-emerald",
+    name: "Emerald",
+    category: "Color",
+    dotsOptions: { type: "dots", color: "#064e3b" },
+    cornersSquareOptions: { type: "dot", color: "#064e3b" },
+    cornersDotOptions: { type: "dot", color: "#064e3b" },
+    backgroundOptions: { color: "#ffffff" },
+  },
+  {
+    id: "32-teal",
+    name: "Teal",
+    category: "Color",
+    dotsOptions: { type: "classy-rounded", color: "#134e4a" },
+    cornersSquareOptions: { type: "extra-rounded", color: "#134e4a" },
+    cornersDotOptions: { type: "dot", color: "#134e4a" },
+    backgroundOptions: { color: "#f0fdfa" },
+  },
+  {
+    id: "33-red",
+    name: "Red",
+    category: "Color",
+    dotsOptions: { type: "rounded", color: "#7f1d1d" },
+    cornersSquareOptions: { type: "square", color: "#7f1d1d" },
+    cornersDotOptions: { type: "square", color: "#7f1d1d" },
+    backgroundOptions: { color: "#ffffff" },
+  },
+  {
+    id: "34-orange",
+    name: "Orange",
+    category: "Color",
+    dotsOptions: { type: "dots", color: "#7c2d12" },
+    cornersSquareOptions: { type: "dot", color: "#7c2d12" },
+    cornersDotOptions: { type: "dot", color: "#7c2d12" },
+    backgroundOptions: { color: "#fff7ed" },
+  },
+  {
+    id: "35-pink",
+    name: "Pink",
+    category: "Color",
+    dotsOptions: { type: "classy-rounded", color: "#831843" },
+    cornersSquareOptions: { type: "extra-rounded", color: "#831843" },
+    cornersDotOptions: { type: "dot", color: "#831843" },
+    backgroundOptions: { color: "#fff1f2" },
+  },
+  {
+    id: "36-dark-gray",
+    name: "Dark Gray",
+    category: "Color",
+    dotsOptions: { type: "extra-rounded", color: "#18181b" },
+    cornersSquareOptions: { type: "extra-rounded", color: "#18181b" },
+    cornersDotOptions: { type: "dot", color: "#18181b" },
+    backgroundOptions: { color: "#f4f4f5" },
+  },
+];
+
+// ─── Category F: Gradient ────────────────────────────────────────────────────
+
+const GRADIENT: QRStyle[] = [
+  {
+    id: "37-gradient-black-gray",
+    name: "Black → Gray",
+    category: "Gradient",
+    dotsOptions: {
+      type: "rounded",
+      gradient: { type: "linear", rotation: 45, colorStops: [{ offset: 0, color: "#000000" }, { offset: 1, color: "#52525b" }] },
+    },
+    cornersSquareOptions: { type: "extra-rounded", color: "#000000" },
+    cornersDotOptions: { type: "dot", color: "#000000" },
+    backgroundOptions: { color: "#ffffff" },
+  },
+  {
+    id: "38-gradient-blue-purple",
+    name: "Blue → Purple",
+    category: "Gradient",
+    dotsOptions: {
+      type: "dots",
+      gradient: { type: "linear", rotation: 45, colorStops: [{ offset: 0, color: "#1d4ed8" }, { offset: 1, color: "#7c3aed" }] },
+    },
+    cornersSquareOptions: { type: "dot", color: "#1d4ed8" },
+    cornersDotOptions: { type: "dot", color: "#7c3aed" },
+    backgroundOptions: { color: "#ffffff" },
+  },
+  {
+    id: "39-gradient-purple-pink",
+    name: "Purple → Pink",
+    category: "Gradient",
+    dotsOptions: {
+      type: "classy-rounded",
+      gradient: { type: "linear", rotation: 45, colorStops: [{ offset: 0, color: "#7c3aed" }, { offset: 1, color: "#be185d" }] },
+    },
+    cornersSquareOptions: { type: "extra-rounded", color: "#7c3aed" },
+    cornersDotOptions: { type: "dot", color: "#be185d" },
+    backgroundOptions: { color: "#ffffff" },
+  },
+  {
+    id: "40-gradient-cyan-blue",
+    name: "Cyan → Blue",
+    category: "Gradient",
+    dotsOptions: {
+      type: "rounded",
+      gradient: { type: "linear", rotation: 135, colorStops: [{ offset: 0, color: "#0e7490" }, { offset: 1, color: "#1e40af" }] },
+    },
+    cornersSquareOptions: { type: "extra-rounded", color: "#0e7490" },
+    cornersDotOptions: { type: "dot", color: "#1e40af" },
+    backgroundOptions: { color: "#f0f9ff" },
+  },
+  {
+    id: "41-gradient-green-teal",
+    name: "Green → Teal",
+    category: "Gradient",
+    dotsOptions: {
+      type: "dots",
+      gradient: { type: "linear", rotation: 45, colorStops: [{ offset: 0, color: "#166534" }, { offset: 1, color: "#0f766e" }] },
+    },
+    cornersSquareOptions: { type: "dot", color: "#166534" },
+    cornersDotOptions: { type: "dot", color: "#0f766e" },
+    backgroundOptions: { color: "#ffffff" },
+  },
+  {
+    id: "42-gradient-orange-red",
+    name: "Orange → Red",
+    category: "Gradient",
+    dotsOptions: {
+      type: "classy-rounded",
+      gradient: { type: "linear", rotation: 45, colorStops: [{ offset: 0, color: "#c2410c" }, { offset: 1, color: "#991b1b" }] },
+    },
+    cornersSquareOptions: { type: "extra-rounded", color: "#c2410c" },
+    cornersDotOptions: { type: "dot", color: "#991b1b" },
+    backgroundOptions: { color: "#fff7ed" },
+  },
+];
+
+// ─── Category G: Logo-specific styles ────────────────────────────────────────
+
+const LOGO_STYLES: QRStyle[] = [
+  {
+    id: "43-logo-small",
+    name: "Logo – Small",
+    category: "Logo",
+    dotsOptions: { type: "rounded", color: "#000000" },
+    cornersSquareOptions: { type: "extra-rounded", color: "#000000" },
+    cornersDotOptions: { type: "dot", color: "#000000" },
+    backgroundOptions: { color: "#ffffff" },
+    logoOnly: true,
+  },
+  {
+    id: "44-logo-medium",
+    name: "Logo – Medium",
+    category: "Logo",
+    dotsOptions: { type: "dots", color: "#000000" },
+    cornersSquareOptions: { type: "dot", color: "#000000" },
+    cornersDotOptions: { type: "dot", color: "#000000" },
+    backgroundOptions: { color: "#ffffff" },
+    logoOnly: true,
+  },
+  {
+    id: "45-logo-white-pad",
+    name: "Logo – White Pad",
+    category: "Logo",
+    dotsOptions: { type: "classy-rounded", color: "#111111" },
+    cornersSquareOptions: { type: "square", color: "#111111" },
+    cornersDotOptions: { type: "square", color: "#111111" },
+    backgroundOptions: { color: "#ffffff" },
+    logoOnly: true,
+  },
+  {
+    id: "46-logo-rounded-frame",
+    name: "Logo – Rounded Frame",
+    category: "Logo",
+    dotsOptions: { type: "extra-rounded", color: "#0f172a" },
+    cornersSquareOptions: { type: "extra-rounded", color: "#0f172a" },
+    cornersDotOptions: { type: "dot", color: "#0f172a" },
+    backgroundOptions: { color: "#ffffff" },
+    logoOnly: true,
+  },
+  {
+    id: "47-logo-navy",
+    name: "Logo – Navy",
+    category: "Logo",
+    dotsOptions: { type: "rounded", color: "#1e3a5f" },
+    cornersSquareOptions: { type: "extra-rounded", color: "#1e3a5f" },
+    cornersDotOptions: { type: "dot", color: "#1e3a5f" },
+    backgroundOptions: { color: "#ffffff" },
+    logoOnly: true,
+  },
+  {
+    id: "48-logo-gradient",
+    name: "Logo – Gradient",
+    category: "Logo",
+    dotsOptions: {
+      type: "dots",
+      gradient: { type: "linear", rotation: 45, colorStops: [{ offset: 0, color: "#4f46e5" }, { offset: 1, color: "#7c3aed" }] },
+    },
+    cornersSquareOptions: { type: "extra-rounded", color: "#4f46e5" },
+    cornersDotOptions: { type: "dot", color: "#7c3aed" },
+    backgroundOptions: { color: "#ffffff" },
+    logoOnly: true,
+  },
+];
+
+// ─── Category H: Two-Tone ────────────────────────────────────────────────────
+
+const TWO_TONE: QRStyle[] = [
+  {
+    id: "49-twotone-indigo-black",
+    name: "Indigo & Black",
+    category: "Two-Tone",
+    dotsOptions: { type: "rounded", color: "#4f46e5" },
+    cornersSquareOptions: { type: "square", color: "#000000" },
+    cornersDotOptions: { type: "square", color: "#000000" },
+    backgroundOptions: { color: "#ffffff" },
+  },
+  {
+    id: "50-twotone-teal-navy",
+    name: "Teal & Navy",
+    category: "Two-Tone",
+    dotsOptions: { type: "dots", color: "#0d9488" },
+    cornersSquareOptions: { type: "extra-rounded", color: "#1e3a5f" },
+    cornersDotOptions: { type: "dot", color: "#1e3a5f" },
+    backgroundOptions: { color: "#ffffff" },
+  },
+  {
+    id: "51-twotone-rose-dark",
+    name: "Rose & Dark",
+    category: "Two-Tone",
+    dotsOptions: { type: "classy-rounded", color: "#be185d" },
+    cornersSquareOptions: { type: "extra-rounded", color: "#111111" },
+    cornersDotOptions: { type: "dot", color: "#111111" },
+    backgroundOptions: { color: "#fff1f2" },
+  },
+  {
+    id: "52-twotone-amber-brown",
+    name: "Amber & Brown",
+    category: "Two-Tone",
+    dotsOptions: { type: "rounded", color: "#d97706" },
+    cornersSquareOptions: { type: "square", color: "#78350f" },
+    cornersDotOptions: { type: "square", color: "#78350f" },
+    backgroundOptions: { color: "#fffbeb" },
+  },
+  {
+    id: "53-twotone-emerald-slate",
+    name: "Emerald & Slate",
+    category: "Two-Tone",
+    dotsOptions: { type: "dots", color: "#059669" },
+    cornersSquareOptions: { type: "dot", color: "#334155" },
+    cornersDotOptions: { type: "dot", color: "#334155" },
+    backgroundOptions: { color: "#f0fdf4" },
+  },
+  {
+    id: "54-twotone-violet-pink",
+    name: "Violet & Pink",
+    category: "Two-Tone",
+    dotsOptions: { type: "extra-rounded", color: "#7c3aed" },
+    cornersSquareOptions: { type: "extra-rounded", color: "#db2777" },
+    cornersDotOptions: { type: "dot", color: "#db2777" },
+    backgroundOptions: { color: "#ffffff" },
+  },
+  {
+    id: "55-twotone-sky-blue",
+    name: "Sky & Blue",
+    category: "Two-Tone",
+    dotsOptions: { type: "classy", color: "#0284c7" },
+    cornersSquareOptions: { type: "square", color: "#1e3a8a" },
+    cornersDotOptions: { type: "square", color: "#1e3a8a" },
+    backgroundOptions: { color: "#f0f9ff" },
+  },
+  {
+    id: "56-twotone-lime-forest",
+    name: "Lime & Forest",
+    category: "Two-Tone",
+    dotsOptions: { type: "rounded", color: "#65a30d" },
+    cornersSquareOptions: { type: "dot", color: "#14532d" },
+    cornersDotOptions: { type: "dot", color: "#14532d" },
+    backgroundOptions: { color: "#f7fee7" },
+  },
+];
+
+// ─── Category I: Artistic ────────────────────────────────────────────────────
+
+const ARTISTIC: QRStyle[] = [
+  {
+    id: "57-sepia",
+    name: "Sepia",
+    category: "Artistic",
+    dotsOptions: { type: "rounded", color: "#5c4a1e" },
+    cornersSquareOptions: { type: "extra-rounded", color: "#3d2e0e" },
+    cornersDotOptions: { type: "dot", color: "#3d2e0e" },
+    backgroundOptions: { color: "#fdf6e3" },
+  },
+  {
+    id: "58-slate",
+    name: "Slate",
+    category: "Artistic",
+    dotsOptions: { type: "classy-rounded", color: "#475569" },
+    cornersSquareOptions: { type: "square", color: "#1e293b" },
+    cornersDotOptions: { type: "square", color: "#1e293b" },
+    backgroundOptions: { color: "#f8fafc" },
+  },
+  {
+    id: "59-rose-gold",
+    name: "Rose Gold",
+    category: "Artistic",
+    dotsOptions: { type: "dots", color: "#b45309" },
+    cornersSquareOptions: { type: "extra-rounded", color: "#9f1239" },
+    cornersDotOptions: { type: "dot", color: "#9f1239" },
+    backgroundOptions: { color: "#fff7ed" },
+  },
+  {
+    id: "60-sage",
+    name: "Sage",
+    category: "Artistic",
+    dotsOptions: { type: "rounded", color: "#3d6b50" },
+    cornersSquareOptions: { type: "dot", color: "#1a3a27" },
+    cornersDotOptions: { type: "dot", color: "#1a3a27" },
+    backgroundOptions: { color: "#f0faf4" },
+  },
+  {
+    id: "61-midnight",
+    name: "Midnight",
+    category: "Artistic",
+    dotsOptions: {
+      type: "extra-rounded",
+      gradient: { type: "radial", colorStops: [{ offset: 0, color: "#312e81" }, { offset: 1, color: "#0f0f1a" }] },
+    },
+    cornersSquareOptions: { type: "extra-rounded", color: "#1e1b4b" },
+    cornersDotOptions: { type: "dot", color: "#4f46e5" },
+    backgroundOptions: { color: "#f5f5ff" },
+  },
+  {
+    id: "62-carbon",
+    name: "Carbon",
+    category: "Artistic",
+    dotsOptions: { type: "square", color: "#18181b" },
+    cornersSquareOptions: { type: "square", color: "#09090b" },
+    cornersDotOptions: { type: "dot", color: "#52525b" },
+    backgroundOptions: { color: "#fafafa" },
+  },
+];
+
+// ─── Category J: More Gradients ──────────────────────────────────────────────
+
+const MORE_GRADIENTS: QRStyle[] = [
+  {
+    id: "63-gradient-sunset",
+    name: "Sunset",
+    category: "Gradient",
+    dotsOptions: {
+      type: "dots",
+      gradient: {
+        type: "linear", rotation: 45,
+        colorStops: [{ offset: 0, color: "#f97316" }, { offset: 0.5, color: "#ec4899" }, { offset: 1, color: "#8b5cf6" }],
+      },
+    },
+    cornersSquareOptions: { type: "extra-rounded", color: "#f97316" },
+    cornersDotOptions: { type: "dot", color: "#8b5cf6" },
+    backgroundOptions: { color: "#ffffff" },
+  },
+  {
+    id: "64-gradient-ocean",
+    name: "Ocean",
+    category: "Gradient",
+    dotsOptions: {
+      type: "rounded",
+      gradient: { type: "linear", rotation: 135, colorStops: [{ offset: 0, color: "#06b6d4" }, { offset: 1, color: "#1d4ed8" }] },
+    },
+    cornersSquareOptions: { type: "extra-rounded", color: "#06b6d4" },
+    cornersDotOptions: { type: "dot", color: "#1d4ed8" },
+    backgroundOptions: { color: "#f0f9ff" },
+  },
+  {
+    id: "65-gradient-aurora",
+    name: "Aurora",
+    category: "Gradient",
+    dotsOptions: {
+      type: "classy-rounded",
+      gradient: {
+        type: "linear", rotation: 90,
+        colorStops: [{ offset: 0, color: "#10b981" }, { offset: 0.5, color: "#6366f1" }, { offset: 1, color: "#8b5cf6" }],
+      },
+    },
+    cornersSquareOptions: { type: "dot", color: "#10b981" },
+    cornersDotOptions: { type: "dot", color: "#8b5cf6" },
+    backgroundOptions: { color: "#ffffff" },
+  },
+  {
+    id: "66-gradient-fire",
+    name: "Fire",
+    category: "Gradient",
+    dotsOptions: {
+      type: "dots",
+      gradient: { type: "linear", rotation: 0, colorStops: [{ offset: 0, color: "#fbbf24" }, { offset: 1, color: "#dc2626" }] },
+    },
+    cornersSquareOptions: { type: "square", color: "#dc2626" },
+    cornersDotOptions: { type: "square", color: "#fbbf24" },
+    backgroundOptions: { color: "#fffbeb" },
+  },
+  {
+    id: "67-gradient-forest",
+    name: "Forest",
+    category: "Gradient",
+    dotsOptions: {
+      type: "rounded",
+      gradient: { type: "linear", rotation: 45, colorStops: [{ offset: 0, color: "#16a34a" }, { offset: 1, color: "#064e3b" }] },
+    },
+    cornersSquareOptions: { type: "extra-rounded", color: "#064e3b" },
+    cornersDotOptions: { type: "dot", color: "#16a34a" },
+    backgroundOptions: { color: "#f0fdf4" },
+  },
+  {
+    id: "68-gradient-radial-indigo",
+    name: "Radial Indigo",
+    category: "Gradient",
+    dotsOptions: {
+      type: "dots",
+      gradient: { type: "radial", colorStops: [{ offset: 0, color: "#a5b4fc" }, { offset: 1, color: "#312e81" }] },
+    },
+    cornersSquareOptions: { type: "extra-rounded", color: "#312e81" },
+    cornersDotOptions: { type: "dot", color: "#6366f1" },
+    backgroundOptions: { color: "#eef2ff" },
+  },
+];
+
+export const ALL_STYLES: QRStyle[] = [
+  ...CLASSIC, ...DOTS, ...GEOMETRIC, ...EYE_STYLES, ...COLOR,
+  ...GRADIENT, ...MORE_GRADIENTS, ...TWO_TONE, ...ARTISTIC, ...LOGO_STYLES,
+];
+
+export function getStylesForInput(hasLogo: boolean): QRStyle[] {
+  return ALL_STYLES.filter((s) => hasLogo || !s.logoOnly);
+}
+
+export const STYLE_CATEGORIES = [
+  "Classic", "Dots", "Geometric", "Eye Styles", "Color",
+  "Gradient", "Two-Tone", "Artistic", "Logo",
+] as const;

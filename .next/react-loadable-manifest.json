@@ -1,0 +1,28 @@
+{
+  "app/page.tsx -> @/components/AdvancedCustomization": {
+    "id": 7926,
+    "files": [
+      "static/chunks/926.b8dde77cce3774b8.js"
+    ]
+  },
+  "qr/qrGenerator.ts -> qr-code-styling": {
+    "id": 9851,
+    "files": [
+      "static/chunks/376.978318a47fc25c90.js",
+      "static/chunks/851.161d40b9b1d01ab3.js"
+    ]
+  },
+  "utils/zip.ts -> file-saver": {
+    "id": 97,
+    "files": [
+      "static/chunks/97.923d65afe53c69c2.js"
+    ]
+  },
+  "utils/zip.ts -> jszip": {
+    "id": 7496,
+    "files": [
+      "static/chunks/376.978318a47fc25c90.js",
+      "static/chunks/496.6fe8a7513ae97599.js"
+    ]
+  }
+}
